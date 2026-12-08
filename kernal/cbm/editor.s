@@ -153,6 +153,7 @@ runtb = fkeytb+88;
 ;
 ;return max rows,cols of screen
 ;
+.import __irq_65c816_native
 scrorg	php
 	set_carry_if_65c816
 	bcc @not_65c816
@@ -167,7 +168,7 @@ scrorg	php
 	beq @not_interrupt
 	pla
 	plp
-	jmp c816_irqb
+	jmp __irq_65c816_native
 
 @not_interrupt
 	pla

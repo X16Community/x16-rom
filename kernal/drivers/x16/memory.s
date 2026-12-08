@@ -354,6 +354,11 @@ __irq_65c816:
 	; about what happens here upon BRK.
 	jmp __irq_65c816_first ; save A, DP, and bank
 
+.import c816_irqb
+.export __irq_65c816_native
+__irq_65c816_native:
+	jmp c816_irqb
+
 __irq_65c816_saved:
 	pha		;set up CBM IRQ stack frame
 	phx
