@@ -742,7 +742,7 @@ pointer:
 	jsr ptrget      ;look for this varname in table
 	ldx valtyp
 	stx poker       ;stashing it here temporariliy
-	cmp #>zero      ;is this a dummy pointer (system variable)?
+	cpy #>zero      ;is this a dummy pointer (system variable)?
 	bne ptr2
 	lda #0          ;if so, return 0
 	tay
