@@ -622,7 +622,7 @@ wlogic
 	lda lnmx        ;
 	cmp pntr        ;if lnmx is less than pntr
 	bcs wlgrts      ;branch if lnmx>=pntr
-	cmp #maxchr-1   ;past max characters
+	cmp #maxchr     ;past max characters
 	bcs wlog10      ;branch if so
 	lda autodn      ;should we auto scroll down?
 	beq wlog20      ;branch if not
